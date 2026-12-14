@@ -14,7 +14,10 @@ Works in the browser on phone, laptop and iPad. No app store, no server, no subs
 - **Monthly wrap**: a story-style recap at the end of every month.
 - **Profiles**: several people on one device, each with their own private planner and sync. Share the app link with friends so they get their own.
 - **Quick workout** (5, 12 or 20 min), **7-day challenge**, **Your stars** from your birthday, and 28 **medals**.
-- Daily routines, cycle tracking, undo, violet dark theme (or light), backup, works offline.
+- **Opening animation**: your tasks swirl into a glowing ring and open into a wheel menu (once a day, every open, or off).
+- **8 colour styles**: Lavender haze, Plum & champagne, Violet night, Midnight & silver, Graphite & mint, Rose & blush, Forest & gold, Champagne & caramel.
+- **Plan your year** setup: pick a style, goals and daily habits.
+- Daily routines, cycle tracking, undo, backup, works offline.
 
 ## Same account on every device
 1. Open the app → **Me** → follow the 3 steps to create a GitHub token with only the `gist` permission, then paste it.

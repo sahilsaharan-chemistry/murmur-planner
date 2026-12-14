@@ -981,8 +981,7 @@ function renderMe() {
   $('cycOn').checked = !!p.cycOn; $('cycBox').hidden = !p.cycOn;
   if (document.activeElement !== $('cycStart')) $('cycStart').value = p.cycStart || '';
   if (document.activeElement !== $('cycLen')) $('cycLen').value = p.cycLen || 28;
-  const th = p.theme === 'light' ? 'light' : p.theme === 'auto' && p.themeChosen ? 'auto' : 'dark';
-  for (const b of $('themeSeg').children) b.setAttribute('aria-pressed', th === b.dataset.th);
+  $('skinGrid').innerHTML = skinBtns(); renderIntroSeg();
   const GF = { gSleepMin: 'sleepMin', gSleepMax: 'sleepMax', gWater: 'water', gGlass: 'glass', gBottle: 'bottle', gWorkouts: 'workouts', gSteps: 'steps' };
   for (const [id, k] of Object.entries(GF)) if (document.activeElement !== $(id)) $(id).value = g[k];
   for (const [id, a] of [['hSleep', 'sleep'], ['hFood', 'food'], ['hMove', 'move']]) if (document.activeElement !== $(id)) $(id).value = (p.hab[a] || []).join('\n');
@@ -1022,13 +1021,6 @@ $('name').onchange = () => { S.profile.name = $('name').value.trim().slice(0, 40
 $('cycOn').onchange = () => { S.profile.cycOn = $('cycOn').checked; putProfile(); renderMe(); };
 $('cycStart').onchange = () => { S.profile.cycStart = $('cycStart').value; putProfile(); };
 $('cycLen').onchange = () => { const v = +$('cycLen').value; if (v >= 20 && v <= 45) { S.profile.cycLen = v; putProfile(); } };
-$('themeSeg').onclick = e => { const b = e.target.closest('[data-th]'); if (!b) return; S.profile.theme = b.dataset.th; S.profile.themeChosen = true; putProfile(); applyTheme(); renderMe(); };
-function applyTheme() {
-  const p = S.profile, sys = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-  const t = p.theme === 'light' ? 'light' : p.theme === 'auto' && p.themeChosen ? sys : 'dark';
-  document.documentElement.dataset.theme = t;
-  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = t === 'dark' ? '#140B24' : '#F6F2FF';
-}
 $('exportBtn').onclick = () => { download('murmur-backup-' + todayK() + '.json', JSON.stringify(S, null, 1), 'application/json'); $('bkMsg').textContent = 'Backup downloaded.'; };
 $('importIn').onchange = async () => {
   const f = $('importIn').files[0]; if (!f) return;
@@ -1336,6 +1328,160 @@ function renderWrapList() {
 $('wrapList').onclick = e => { const b = e.target.closest('[data-wy]'); if (b) openWrap(+b.dataset.wy, +b.dataset.wm); };
 
 
+/* ================= COLOUR STYLES ================= */
+const SKINS = [
+  { id: 'lavender', name: 'Lavender haze', base: 'light', sw: 'linear-gradient(160deg,#CDB0D6,#8D6A9F)', orb: '#FBE9F3', ibg: '#5B3E66', halo: 'rgba(255,222,196,.5)', meta: '#AE8BBE' },
+  { id: 'plum', name: 'Plum & champagne', base: 'dark', sw: 'linear-gradient(160deg,#6C4974,#38213F)', orb: '#F3D3A8', ibg: '#4B3054', halo: 'rgba(255,220,180,.5)', meta: '#4C3056' },
+  { id: 'violet', name: 'Violet night', base: 'dark', sw: 'linear-gradient(160deg,#3B1F7A,#130B2E)', orb: '#EC4899', ibg: '#1A0F3A', halo: 'rgba(236,72,153,.4)', meta: '#140B24' },
+  { id: 'midnight', name: 'Midnight & silver', base: 'dark', sw: 'linear-gradient(160deg,#1D2C5C,#0A1129)', orb: '#C7D2FE', ibg: '#0F1A3A', halo: 'rgba(199,210,254,.45)', meta: '#111B3E' },
+  { id: 'graphite', name: 'Graphite & mint', base: 'dark', sw: 'linear-gradient(160deg,#2B2E31,#111213)', orb: '#7EE0B8', ibg: '#1A1C1E', halo: 'rgba(126,224,184,.35)', meta: '#1B1D1F' },
+  { id: 'rose', name: 'Rose & blush', base: 'light', sw: 'linear-gradient(160deg,#FCEAF1,#ECB9CE)', orb: '#E56C9B', ibg: '#7A3A57', halo: 'rgba(255,200,220,.5)', meta: '#F4D0DE' },
+  { id: 'forest', name: 'Forest & gold', base: 'dark', sw: 'linear-gradient(160deg,#203B2B,#0B160F)', orb: '#E3C16F', ibg: '#132219', halo: 'rgba(227,193,111,.4)', meta: '#142319' },
+  { id: 'champagne', name: 'Champagne & caramel', base: 'light', sw: 'linear-gradient(160deg,#F9EFE1,#E2C49E)', orb: '#C98F52', ibg: '#6B4A2E', halo: 'rgba(255,225,180,.5)', meta: '#EEDAC0' },
+];
+const skinOf = () => SKINS.find(x => x.id === S.profile.skin) || SKINS[0];
+function applyTheme() {
+  const k = skinOf(), r = document.documentElement;
+  r.dataset.skin = k.id; r.dataset.theme = k.base;
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = k.meta;
+}
+const skinBtns = () => SKINS.map(k => `<button class="skin" data-skin="${k.id}" aria-pressed="${skinOf().id === k.id}"><i style="background:${k.sw};--o:${k.orb}"></i>${esc(k.name)}</button>`).join('');
+function setSkin(id) { S.profile.skin = id; putProfile(); applyTheme(); for (const g of ['skinGrid', 'onbSkins']) for (const b of $(g).children) b.setAttribute('aria-pressed', b.dataset.skin === id); }
+$('skinGrid').onclick = e => { const b = e.target.closest('[data-skin]'); if (b) setSkin(b.dataset.skin); };
+
+/* ================= OPENING ANIMATION ================= */
+const IK = 'murmur.intro';
+const introCfg = () => { try { return JSON.parse(localStorage.getItem(IK) || '{}') || {}; } catch (e) { return {}; } };
+const saveIntro = c => { try { localStorage.setItem(IK, JSON.stringify(c)); } catch (e) {} };
+const WHEEL = [['Today', 'today', 120], ['Week', 'week', 60], ['Gym', 'gym', 0], ['Goals', 'goals', 300], ['Lists', 'lists', 240], ['Wrap', 'wrap', 180]];
+const IWORDS = ['Groceries', 'Reply to emails', 'Walk', 'Yoga, 20 minutes', 'Invoices', 'Call mum', 'Read 10 pages', 'drink water', 'Post reel', 'meditate', 'Kitchen shelves', 'Move money to savings', 'Edit the gallery', 'Declutter the flat', 'Plan the week', 'Gym', 'Morning pages', 'Weekend away', 'No-spend day', 'Stretch', 'Learn 5 words', 'Birthday gift', 'Water the plants', 'Run 5K', 'Client call', 'Cook at home', 'vitamins', 'Bedtime by 11', 'Journal', 'Make a list'];
+let introRAF = 0, introT0 = 0, introDone = false;
+function introWords() {
+  const mine = []; for (const k of Object.keys(S.days).sort().reverse().slice(0, 30)) for (const t of S.days[k].tasks || []) if (mine.length < 40) mine.push(t.t);
+  const all = [...new Set([...mine, ...IWORDS])]; return all.slice(0, 64);
+}
+function startIntro(force) {
+  const c = introCfg(), mode = c.mode || 'day', t = todayK();
+  if (!force && (mode === 'off' || (mode === 'day' && c.last === t))) return false;
+  saveIntro(Object.assign(c, { last: t }));
+  const k = skinOf(), ov = $('intro'); ov.style.setProperty('--ibg', k.ibg); ov.style.setProperty('--ihalo', k.halo); ov.classList.remove('out'); ov.hidden = false;
+  $('iWheel').hidden = true; $('iWheel').classList.remove('on'); $('iText').hidden = true; $('iText').classList.remove('on'); $('iSkip').hidden = false;
+  // wheel lines + labels
+  let ln = ''; for (const a of [30, 90, 150, 210, 270, 330]) { const r = a * Math.PI / 180; ln += `<line x1="${200 + 70 * Math.cos(r)}" y1="${200 - 70 * Math.sin(r)}" x2="${200 + 196 * Math.cos(r)}" y2="${200 - 196 * Math.sin(r)}"/>`; }
+  $('iLines').innerHTML = ln;
+  $('iLabels').innerHTML = WHEEL.map(([l, tb, a]) => { const r = a * Math.PI / 180; return `<button data-itab="${tb}" style="left:${50 + 33 * Math.cos(r)}%;top:${50 - 33 * Math.sin(r)}%">${l}</button>`; }).join('');
+  const cv = $('introCv'), ctx = cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1);
+  let W, H; const size = () => { W = ov.clientWidth; H = ov.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  size(); window.addEventListener('resize', size);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cx = () => W / 2, cy = () => H * 0.42, R = () => Math.min(W, H) * 0.3;
+  const words = introWords().map((t, i) => ({ t, x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * 0.25, vy: (Math.random() - .5) * 0.15, s: 11 + Math.random() * 16, serif: Math.random() < .55, it: Math.random() < .5, ph: Math.random() * 6.28 }));
+  const parts = Array.from({ length: 420 }, (_, i) => ({ a: Math.random() * 6.28, rr: 0.75 + Math.random() * 0.55, w: 0.6 + Math.random() * 1.4, sp: 0.8 + Math.random() * 1.6, h: Math.random() * 360 }));
+  let bokeh = [];
+  const T1 = 1700, T2 = 3500, T3 = 4900, T4 = 5900, T5 = 6700;
+  introDone = false; introT0 = performance.now(); if (reduce) introT0 -= T5 + 100;
+  const rgb = hex => { const n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+  const [br, bg, bb] = rgb(k.ibg);
+  let shown = false, last = introT0;
+  const frame = now => {
+    const t = now - introT0, dt = Math.min(50, now - last); last = now;
+    const X = cx(), Y = cy(), RR = R();
+    if (t < T1) { ctx.fillStyle = k.ibg; ctx.fillRect(0, 0, W, H); }
+    else { ctx.fillStyle = `rgba(${br},${bg},${bb},${t < T4 ? 0.16 : 0.3})`; ctx.fillRect(0, 0, W, H); }
+    if (t < T2) {
+      const p = Math.max(0, (t - T1) / (T2 - T1)), ease = p * p * (3 - 2 * p);
+      for (const w of words) {
+        if (t < T1) { w.x += w.vx * dt; w.y += w.vy * dt; }
+        let x = w.x, y = w.y, a = Math.min(1, t / 700) * (0.55 + 0.45 * Math.sin(w.ph + t / 900));
+        if (p > 0) { const ang0 = Math.atan2(w.y - Y, w.x - X) + ease * 5.5, r0 = Math.hypot(w.x - X, w.y - Y), r = r0 + (RR - r0) * ease; x = X + r * Math.cos(ang0); y = Y + r * Math.sin(ang0); a *= 1 - ease * 0.85; }
+        ctx.globalAlpha = Math.max(0, a); ctx.fillStyle = '#FFF4EE';
+        ctx.font = `${w.it ? 'italic ' : ''}${w.serif ? 600 : 500} ${w.s * (1 - (p * 0.6))}px ${w.serif ? 'Fraunces, Georgia, serif' : 'Inter, sans-serif'}`;
+        ctx.fillText(w.t, x, y);
+      }
+      ctx.globalAlpha = 1;
+    }
+    if (t > T1 + 400 && t < T4 + 300) {
+      const p = Math.min(1, (t - T1 - 400) / (T3 - T1)), shrink = t > T3 ? 1 - Math.min(1, (t - T3) / (T4 - T3)) * 0.82 : 1, irid = Math.min(1, Math.max(0, (t - T2 + 600) / 1200));
+      ctx.lineCap = 'round';
+      for (const q of parts) {
+        q.a += q.sp * dt * 0.0016 * (1 + p * 1.5);
+        const r = RR * q.rr * shrink * (0.9 + 0.1 * Math.sin(q.h + t / 400)), len = 0.12 + p * 0.25;
+        ctx.strokeStyle = irid > 0 ? `hsla(${195 + (q.h * 0.4 + t / 14) % 150},${60 + irid * 20}%,${86 - irid * 4}%,${0.35 + irid * 0.4})` : 'rgba(255,240,245,.45)';
+        ctx.lineWidth = q.w * (1 + irid * 1.2);
+        ctx.beginPath(); ctx.arc(X, Y, Math.max(1, r), q.a, q.a + len); ctx.stroke();
+      }
+    }
+    if (t > T3 + 500) {
+      const p = Math.min(1, (t - T3 - 500) / 900), orbR = RR * (0.15 + p * 0.85);
+      const g = ctx.createRadialGradient(X, Y, 0, X, Y, orbR * 1.6);
+      g.addColorStop(0, `rgba(255,244,236,${0.55 * p + 0.2})`); g.addColorStop(0.45, `rgba(255,226,214,${0.25 * p})`); g.addColorStop(1, 'rgba(255,220,200,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(X, Y, orbR * 1.6, 0, 6.28); ctx.fill();
+      if (t > T4 && !bokeh.length) bokeh = Array.from({ length: 160 }, () => ({ a: Math.random() * 6.28, z: 0.15 + Math.random() * 0.4, v: 0.4 + Math.random() * 1, s: 1 + Math.random() * 3 }));
+    }
+    if (bokeh.length) {
+      for (const b of bokeh) {
+        const d = Math.min(Math.max(W, H), (t - T4) * b.v * 0.35 * (1 / b.z) * 0.2 + 20) ;
+        const x = X + Math.cos(b.a) * d, y = Y + Math.sin(b.a) * d * 0.8, s = b.s * (1 + d / 120);
+        const al = Math.max(0, 0.75 - d / (Math.max(W, H) * 0.9));
+        const g = ctx.createRadialGradient(x, y, 0, x, y, s); g.addColorStop(0, `rgba(255,236,210,${al})`); g.addColorStop(1, 'rgba(255,236,210,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, s, 0, 6.28); ctx.fill();
+        if (d >= Math.max(W, H) * 0.9) { b.a = Math.random() * 6.28; b.v = 0.2 + Math.random() * 0.4; b.s = 1 + Math.random() * 2.5; b.z = 0.3 + Math.random(); }
+      }
+    }
+    if (t >= T5 && !shown) { shown = true; showWheel(); }
+    if (!introDone) introRAF = requestAnimationFrame(frame);
+  };
+  cancelAnimationFrame(introRAF); introRAF = requestAnimationFrame(frame);
+  ov.onclick = e => { if (e.target.closest('button')) return; if (!shown) { introT0 = performance.now() - T5 + 200; bokeh = []; } };
+  function showWheel() { $('iSkip').hidden = true; $('iWheel').hidden = false; $('iText').hidden = false; requestAnimationFrame(() => { $('iWheel').classList.add('on'); setTimeout(() => { $('iText').classList.add('on'); $('iEnter').focus({ preventScroll: true }); }, 500); }); }
+  $('iSkip').onclick = () => { introT0 = performance.now() - T5 - 50; bokeh = []; };
+  return true;
+}
+function endIntro(toTab) {
+  const ov = $('intro'); ov.classList.add('out');
+  setTimeout(() => { introDone = true; cancelAnimationFrame(introRAF); ov.hidden = true; ov.classList.remove('out'); if (toTab) go(toTab); maybeOnboard(); }, 650);
+}
+$('iEnter').onclick = () => endIntro(null);
+$('iLabels').onclick = e => { const b = e.target.closest('[data-itab]'); if (b) endIntro(b.dataset.itab); };
+document.addEventListener('keydown', e => { if (!$('intro').hidden && e.key === 'Escape') endIntro(null); });
+function renderIntroSeg() { const m = introCfg().mode || 'day'; for (const b of $('introSeg').children) b.setAttribute('aria-pressed', b.dataset.intro === m); }
+$('introSeg').onclick = e => { const b = e.target.closest('[data-intro]'); if (!b) return; saveIntro(Object.assign(introCfg(), { mode: b.dataset.intro })); renderIntroSeg(); };
+$('playIntro').onclick = () => startIntro(true);
+
+/* ================= PLAN YOUR YEAR ================= */
+const GOAL_SUGG = ['Run a 10K', 'Read 24 books', 'Save an emergency fund', 'Get stronger in the gym', 'Learn a new language', 'Travel somewhere new', 'Start a side project', 'A routine that sticks'];
+const HABIT_SUGG = ['Drink 8 glasses of water', 'Stretch 10 minutes', 'Meditate 5 minutes', 'Walk 8,000 steps', 'Read 10 pages', 'No phone after 22:00', 'Cook at home', 'Journal 5 minutes', 'Evening skincare', 'In bed by 11'];
+let onbG = new Set(), onbH = new Set(), onbGx = [], onbHx = [];
+function openOnboard() {
+  onbG = new Set(); onbH = new Set(); onbGx = []; onbHx = [];
+  $('onbSkins').innerHTML = skinBtns(); renderOnbChips(); $('onb').hidden = false; $('onb').scrollTop = 0;
+}
+function renderOnbChips() {
+  $('onbGoals').innerHTML = [...GOAL_SUGG, ...onbGx].map(g => `<button data-og="${esc(g)}" aria-pressed="${onbG.has(g)}">${esc(g)}</button>`).join('');
+  $('onbHabits').innerHTML = [...HABIT_SUGG, ...onbHx].map(g => `<button data-oh="${esc(g)}" aria-pressed="${onbH.has(g)}">${esc(g)}</button>`).join('');
+  $('onbGo').textContent = onbG.size || onbH.size ? 'Start my year (' + onbG.size + ' goal' + (onbG.size === 1 ? '' : 's') + ', ' + onbH.size + ' habit' + (onbH.size === 1 ? '' : 's') + ')' : 'Start my year';
+}
+$('onbSkins').onclick = e => { const b = e.target.closest('[data-skin]'); if (b) setSkin(b.dataset.skin); };
+$('onbGoals').onclick = e => { const b = e.target.closest('[data-og]'); if (!b) return; const v = b.dataset.og; onbG.has(v) ? onbG.delete(v) : onbG.add(v); renderOnbChips(); };
+$('onbHabits').onclick = e => { const b = e.target.closest('[data-oh]'); if (!b) return; const v = b.dataset.oh; onbH.has(v) ? onbH.delete(v) : onbH.add(v); renderOnbChips(); };
+$('onbGoalForm').onsubmit = e => { e.preventDefault(); const v = $('onbGoalIn').value.trim().slice(0, 100); if (!v) return; onbGx.push(v); onbG.add(v); $('onbGoalIn').value = ''; renderOnbChips(); };
+$('onbHabitForm').onsubmit = e => { e.preventDefault(); const v = $('onbHabitIn').value.trim().slice(0, 80); if (!v) return; onbHx.push(v); onbH.add(v); $('onbHabitIn').value = ''; renderOnbChips(); };
+$('onbGo').onclick = () => {
+  const have = new Set(Object.values(S.goals).filter(g => !g.del).map(g => g.title.toLowerCase()));
+  for (const g of onbG) if (!have.has(g.toLowerCase())) putItem('goals', { id: uid(), title: g, why: '', ms: [], pct: 0, c: now() });
+  const rh = new Set((S.profile.routines || []).map(r => r.t.toLowerCase()));
+  for (const h of onbH) if (!rh.has(h.toLowerCase())) S.profile.routines.push({ id: uid(), t: h, time: '', from: todayK() });
+  S.profile.onboarded = true; putProfile();
+  $('onb').hidden = true; go('today');
+  toast(onbG.size || onbH.size ? 'Your year is set. Goals are in Goals, habits show up every day.' : 'All set. Add goals and habits any time.');
+};
+$('onbLater').onclick = () => { S.profile.onboarded = true; putProfile(); $('onb').hidden = true; render(); };
+$('planAgain').onclick = openOnboard;
+function maybeOnboard() {
+  const fresh = !S.profile.onboarded && !Object.keys(S.days).length && !Object.values(S.goals).length && !(S.profile.routines || []).length;
+  if (fresh && !cfg.token) openOnboard();
+}
+
 /* ================= nav ================= */
 const TABS = ['today', 'week', 'gym', 'lists', 'goals', 'calendar', 'move', 'stars', 'medals', 'wrap', 'me'];
 function go(t) {
@@ -1361,5 +1507,6 @@ window.addEventListener('hashchange', () => { const h = location.hash.slice(1); 
 const h0 = location.hash.slice(1);
 go(TABS.includes(h0) ? h0 : tab);
 if (cfg.token && cfg.gistId) { setSync('Syncing…', ''); sync(); }
+if (!startIntro(false)) maybeOnboard();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();

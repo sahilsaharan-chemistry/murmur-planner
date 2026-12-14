@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light" data-skin="lavender">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Murmur · daily planner</title>
 <meta name="description" content="A daily planner you talk to: tasks, sleep, water, movement, habits, lists, notes and goals on every device.">
-<meta name="theme-color" content="#140B24">
+<meta name="theme-color" content="#AE8BBE">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Familjen+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
@@ -442,7 +442,11 @@
    </div>
    <div class="card glass">
     <div class="card-h"><h2>Look</h2></div>
-    <div class="seg" id="themeSeg"><button data-th="auto">Auto</button><button data-th="light">Light</button><button data-th="dark">Dark</button></div>
+    <p class="lab" style="margin-top:0">Colour style</p>
+    <div class="skins" id="skinGrid"></div>
+    <p class="lab">Opening animation</p>
+    <div class="seg" id="introSeg"><button data-intro="day">Once a day</button><button data-intro="always">Every open</button><button data-intro="off">Off</button></div>
+    <div class="row" style="margin-top:12px"><button class="btn ghost sm" id="playIntro">Play it now</button><button class="btn ghost sm" id="planAgain">Plan your year again</button></div>
     <p class="lab">Gym weights in</p>
     <div class="seg" id="unitSeg"><button data-unit="kg">kg</button><button data-unit="lb">lb</button></div>
     <div class="card-h" style="margin-top:20px"><h2>Backup</h2></div>
@@ -477,6 +481,35 @@
  <div class="wslide" id="wSlide"></div>
  <button class="wnav wprev" id="wPrevS" aria-label="Previous slide"></button>
  <button class="wnav wnext" id="wNextS" aria-label="Next slide"></button>
+</div>
+<div class="intro" id="intro" hidden aria-label="Welcome">
+ <canvas id="introCv" aria-hidden="true"></canvas>
+ <div class="iwheel" id="iWheel" hidden>
+  <svg viewBox="0 0 400 400" aria-hidden="true"><defs><radialGradient id="iwg" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/></radialGradient></defs>
+   <circle cx="200" cy="200" r="196" fill="url(#iwg)" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/>
+   <circle cx="200" cy="200" r="70" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"/>
+   <g id="iLines" stroke="rgba(255,255,255,.4)" stroke-width="1"></g>
+   <circle cx="200" cy="200" r="4" fill="#fff"/></svg>
+  <div id="iLabels"></div>
+ </div>
+ <div class="itext" id="iText" hidden>
+  <p class="ik">Murmur</p>
+  <h2>You are the author, the architect and <em>the greatest project</em> of your life.</h2>
+  <p>Tasks, habits, goals, gym and notes in one calm place. Start small. Be kind to yourself.</p>
+  <button class="ienter" id="iEnter">Enter</button>
+ </div>
+ <button class="iskip" id="iSkip">Skip</button>
+</div>
+<div class="onb" id="onb" hidden role="dialog" aria-modal="true" aria-labelledby="onbH">
+ <div class="onb-in">
+  <p class="ik center">Murmur</p>
+  <h1 id="onbH" class="center">Let's plan your <em>life project</em></h1>
+  <p class="center muted">You are the greatest project of your life. Three small choices and you're in. Everything can be changed later.</p>
+  <section class="card glass"><p class="step">1 · Choose your style</p><div class="skins" id="onbSkins"></div><p class="muted small" style="margin-top:10px">Tap a style and the app changes right away. You can switch any time in Me.</p></section>
+  <section class="card glass"><p class="step">2 · Let's set your goals</p><h2>What would make this year <em>yours</em>?</h2><div class="chips" id="onbGoals"></div><form class="add" id="onbGoalForm" autocomplete="off"><label for="onbGoalIn" class="sr">Your own goal</label><input id="onbGoalIn" placeholder="Or write your own goal"><button class="btn ghost">Add</button></form></section>
+  <section class="card glass"><p class="step">3 · Let's set your habits</p><h2>Small things you want to <em>repeat</em>.</h2><div class="chips" id="onbHabits"></div><form class="add" id="onbHabitForm" autocomplete="off"><label for="onbHabitIn" class="sr">Your own habit</label><input id="onbHabitIn" placeholder="Or add your own habit"><button class="btn ghost">Add</button></form></section>
+  <div class="row center" style="margin-top:6px"><button class="btn hot big" id="onbGo">Start my year</button><button class="link" id="onbLater">Do it later</button></div>
+ </div>
 </div>
 <div class="toast" id="toast" hidden><span id="toastTx"></span><button id="toastUndo">Undo</button></div>
 <script src="app.js"></script>
