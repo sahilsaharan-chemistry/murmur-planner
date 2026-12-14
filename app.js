@@ -533,7 +533,8 @@ function renderMe() {
   $('sign').value = p.sign || ''; $('cycOn').checked = !!p.cycOn; $('cycBox').hidden = !p.cycOn;
   if (document.activeElement !== $('cycStart')) $('cycStart').value = p.cycStart || '';
   if (document.activeElement !== $('cycLen')) $('cycLen').value = p.cycLen || 28;
-  for (const b of $('themeSeg').children) b.setAttribute('aria-pressed', (p.theme || 'auto') === b.dataset.th);
+  const th = p.theme === 'light' ? 'light' : p.theme === 'auto' && p.themeChosen ? 'auto' : 'dark';
+  for (const b of $('themeSeg').children) b.setAttribute('aria-pressed', th === b.dataset.th);
   const sb = $('syncBody');
   if (cfg.token && cfg.gistId) {
     const ago = lastSync ? Math.max(0, Math.round((now() - lastSync) / 60000)) : null;
@@ -570,8 +571,13 @@ $('sign').onchange = () => { S.profile.sign = $('sign').value; putProfile(); };
 $('cycOn').onchange = () => { S.profile.cycOn = $('cycOn').checked; putProfile(); renderMe(); };
 $('cycStart').onchange = () => { S.profile.cycStart = $('cycStart').value; putProfile(); };
 $('cycLen').onchange = () => { const v = +$('cycLen').value; if (v >= 20 && v <= 45) { S.profile.cycLen = v; putProfile(); } };
-$('themeSeg').onclick = e => { const b = e.target.closest('[data-th]'); if (!b) return; S.profile.theme = b.dataset.th; putProfile(); applyTheme(); renderMe(); };
-function applyTheme() { const t = S.profile.theme; if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; }
+$('themeSeg').onclick = e => { const b = e.target.closest('[data-th]'); if (!b) return; S.profile.theme = b.dataset.th; S.profile.themeChosen = true; putProfile(); applyTheme(); renderMe(); };
+function applyTheme() {
+  const p = S.profile, sys = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  const t = p.theme === 'light' ? 'light' : p.theme === 'auto' && p.themeChosen ? sys : 'dark';
+  document.documentElement.dataset.theme = t;
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = t === 'dark' ? '#0E0C13' : '#FF5A36';
+}
 $('exportBtn').onclick = () => {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' }));
   a.download = 'murmur-backup-' + todayK() + '.json'; document.body.appendChild(a); a.click(); a.remove();

@@ -1,16 +1,17 @@
 :root{
  color-scheme:light dark;
- --bg:light-dark(#FBF4EC,#121015);
- --card:light-dark(#FFFFFF,#1D1A22);
- --soft:light-dark(#F3E7DB,#2A2630);
- --line:light-dark(#EADCCF,#332E3A);
- --ink:light-dark(#17151C,#F6EFE8);
- --mute:light-dark(#625D69,#ADA5B3);
- --hot:#FF5A36; --hotd:light-dark(#C23B1B,#FF8E73);
+ --bg:light-dark(#FBF4EC,#0E0C13);
+ --card:light-dark(#FFFFFF,#191621);
+ --soft:light-dark(#F3E7DB,#252131);
+ --line:light-dark(#EADCCF,#2C2739);
+ --ink:light-dark(#17151C,#F5EFF7);
+ --mute:light-dark(#625D69,#A49DB3);
+ --hot:#FF5A36; --hotd:light-dark(#C23B1B,#FF8A6B);
  --lil:#C8B6FF; --mint:#BDE8D2; --butter:#FFE38A; --peach:#FFD3C4;
  --onc:#17151C;
  --r:24px;
- --sh:light-dark(0 1px 2px rgba(23,21,28,.04),0 1px 2px rgba(0,0,0,.3));
+ --sh:light-dark(0 1px 2px rgba(23,21,28,.04),0 0 0 1px rgba(255,255,255,.04));
+ --glow:light-dark(transparent,rgba(255,90,54,.18));
 }
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -221,3 +222,33 @@ code{background:var(--soft);padding:1px 6px;border-radius:6px;font-size:14px;ove
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);border-radius:16px;padding:6px 6px 6px 18px;display:flex;gap:12px;align-items:center;z-index:30;max-width:92vw;box-shadow:0 12px 32px rgba(0,0,0,.28);font-weight:500}
 @media(min-width:900px){.toast{bottom:28px}}
 .toast button{background:var(--hot);color:var(--onc);font-weight:700;padding:0 16px}
+
+/* ---------- dark theme polish ---------- */
+:root[data-theme=dark] body{background:radial-gradient(1200px 600px at 85% -10%,rgba(200,182,255,.10),transparent 60%),radial-gradient(900px 500px at -10% 30%,rgba(255,90,54,.08),transparent 60%),#0E0C13;background-attachment:fixed}
+:root[data-theme=dark] .side{border-right-color:#221E2C;background:rgba(14,12,19,.6)}
+:root[data-theme=dark] .nav button[aria-current=page]{background:var(--hot);color:var(--onc)}
+:root[data-theme=dark] .hero{background:linear-gradient(135deg,#FF6A3D 0%,#FF4D3A 55%,#E8366B 100%);box-shadow:0 20px 60px -20px rgba(255,77,58,.55)}
+:root[data-theme=dark] .card{background:rgba(25,22,33,.85);border:1px solid #241F30}
+:root[data-theme=dark] .medal{background:rgba(25,22,33,.85);border:1px solid #241F30}
+:root[data-theme=dark] .medal:not(.off) svg{filter:drop-shadow(0 6px 18px rgba(255,90,54,.35))}
+:root[data-theme=dark] .medal svg{color:#F5EFF7}
+:root[data-theme=dark] .medal:not(.off) svg path:first-child{stroke:#F5EFF7}
+:root[data-theme=dark] .coach{background:linear-gradient(160deg,#CDBBFF,#A996F5)}
+:root[data-theme=dark] .star{background:linear-gradient(160deg,#2A2140,#1B1628);border:1px solid #342A4D}
+:root[data-theme=dark] .scale button[aria-pressed=true]{background:var(--hot);color:var(--onc)}
+:root[data-theme=dark] .chk[aria-checked=true]{box-shadow:0 0 12px rgba(255,90,54,.5)}
+:root[data-theme=dark] .grp{color:#FF8A6B}
+:root[data-theme=dark] .tm{background:#2A2538;color:#C9C1D6}
+:root[data-theme=dark] .btn{background:#F5EFF7;color:#0E0C13}
+:root[data-theme=dark] .btn.hot{background:var(--hot);color:var(--onc)}
+:root[data-theme=dark] .btn.ghost{background:#252131;color:#F5EFF7}
+:root[data-theme=dark] input,:root[data-theme=dark] select{background:#14111B;border-color:#2C2739}
+:root[data-theme=dark] .say input{background:transparent}
+:root[data-theme=dark] .timer .ring-fg{filter:drop-shadow(0 0 10px rgba(255,90,54,.6))}
+:root[data-theme=dark] .l1{background:#3A2230}:root[data-theme=dark] .l2{background:#9C3A2C}
+:root[data-theme=dark] .l3{box-shadow:0 0 10px rgba(255,90,54,.45)}
+:root[data-theme=dark] .seg button[aria-pressed=true]{background:#F5EFF7;color:#0E0C13}
+:root[data-theme=dark] .days7 div.ok{box-shadow:0 0 12px rgba(255,90,54,.4)}
+@media(max-width:899px){:root[data-theme=dark] .side{background:rgba(20,17,27,.88);border-top-color:#2C2739}
+ :root[data-theme=dark] .nav button[aria-current=page]{background:#252131;color:#F5EFF7}}
+:root[data-theme=dark] .stepper input{background:transparent}
