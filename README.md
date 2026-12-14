@@ -10,6 +10,9 @@ Works in the browser on phone, laptop and iPad. No app store, no server, no subs
 - **Lists** (Inbox, Groceries, Home, Ideas, plus your own) and **Notes**.
 - **Goals** with steps and progress.
 - **Year & insights**: energy heatmap, sleep, water and mood averages, and a year calendar.
+- **Gym**: log every set with its own reps and weight, see last time's numbers next to each set, save plans (Push day, Leg day), track progress charts, PRs and this week vs last week.
+- **Monthly wrap**: a story-style recap at the end of every month.
+- **Profiles**: several people on one device, each with their own private planner and sync. Share the app link with friends so they get their own.
 - **Quick workout** (5, 12 or 20 min), **7-day challenge**, **Your stars** from your birthday, and 28 **medals**.
 - Daily routines, cycle tracking, undo, violet dark theme (or light), backup, works offline.
 
