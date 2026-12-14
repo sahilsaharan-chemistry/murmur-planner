@@ -3,14 +3,15 @@
 Works in the browser on phone, laptop and iPad. No app store, no server, no subscription.
 
 ## Features
-- **Just say it** — speak or type "did my walk, call mum at 6pm, move dentist to friday" and it ticks, adds and moves tasks.
-- **Daily routines** — say "meditate every day" and it shows up each day.
-- **Check-in** — energy, mood and sleep; coach Pip adapts your day (lighten it, swap in a stretch, move the rest to tomorrow).
-- **Cycle tracking** (optional) — shows your cycle day and phase.
-- **Calendar** — any year, shaded by how much you got done.
-- **12-minute workout** timer (no-gym or gentle stretch) and a **7-day challenge**.
-- **Medals** and a **daily star reading** (just for fun).
-- Undo, light/dark mode, backup and restore, works offline.
+- **Just say it**: speak or type "did my walk, drank 2 glasses, slept 7 hours, call mum at 6pm, move dentist to friday".
+- **Your day** cards: sleep dial, water glass (+glass / +bottle / undo), move-my-body slider and steps, habit of the week, supplements, streaks (sugar-free etc.), thought of the day, side quest, 1-minute breathing, and a *Rough day?* minimum mode.
+- **Coach Pip** and a **Tip** button on each card, based on your last 7 days.
+- **Week** time grid: tap to add, drag to move, .ics import and export for Google or Apple Calendar.
+- **Lists** (Inbox, Groceries, Home, Ideas, plus your own) and **Notes**.
+- **Goals** with steps and progress.
+- **Year & insights**: energy heatmap, sleep, water and mood averages, and a year calendar.
+- **Quick workout** (5, 12 or 20 min), **7-day challenge**, **Your stars** from your birthday, and 28 **medals**.
+- Daily routines, cycle tracking, undo, violet dark theme (or light), backup, works offline.
 
 ## Same account on every device
 1. Open the app → **Me** → follow the 3 steps to create a GitHub token with only the `gist` permission, then paste it.

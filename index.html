@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Murmur · daily planner</title>
-<meta name="description" content="A daily planner you talk to. Tick tasks by voice, check in on energy, sleep and cycle, and collect medals.">
-<meta name="theme-color" content="#0E0C13">
+<meta name="description" content="A daily planner you talk to: tasks, sleep, water, movement, habits, lists, notes and goals on every device.">
+<meta name="theme-color" content="#140B24">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
@@ -23,14 +23,18 @@
 
 <aside class="side">
  <div class="brand">
-  <svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#17151C"/><path d="M9 18v-4M13 21V11M17 23V9M21 20v-8M25 17v-2" stroke="#FF5A36" stroke-width="2.4" stroke-linecap="round"/></svg>
+  <svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#17151C"/><path d="M9 18v-4M13 21V11M17 23V9M21 20v-8M25 17v-2" stroke="#FF6FA8" stroke-width="2.4" stroke-linecap="round"/></svg>
   <span>murmur</span>
  </div>
  <nav class="nav" aria-label="Sections">
   <button data-tab="today" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Today</span></button>
-  <button data-tab="calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Calendar</span></button>
-  <button data-tab="move"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="14" cy="4" r="2"/><path d="M7 21l4-7 3 3v4M9 10l4-3 4 4 3-1"/></svg><span>Move</span></button>
-  <button data-tab="medals"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="15" r="6"/><path d="M8 3l2.5 6M16 3l-2.5 6"/></svg><span>Medals</span></button>
+  <button data-tab="week"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 14v4M15 14v4"/></svg><span>Week</span></button>
+  <button data-tab="lists"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg><span>Lists</span></button>
+  <button data-tab="goals"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>Goals</span></button>
+  <button data-tab="calendar" class="x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Year &amp; insights</span></button>
+  <button data-tab="move" class="x"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="14" cy="4" r="2"/><path d="M7 21l4-7 3 3v4M9 10l4-3 4 4 3-1"/></svg><span>Move</span></button>
+  <button data-tab="stars" class="x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.4 5.6L20 9.3l-4.3 3.9 1.3 5.8L12 16l-5 3 1.3-5.8L4 9.3l5.6-.7z"/></svg><span>Your stars</span></button>
+  <button data-tab="medals" class="x"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="15" r="6"/><path d="M8 3l2.5 6M16 3l-2.5 6"/></svg><span>Medals</span></button>
   <button data-tab="me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-5 14.8-5 16 0"/></svg><span>Me</span></button>
  </nav>
  <button class="syncchip" id="syncChip" data-tab="me"><i id="syncDot"></i><span id="syncTx">This device only</span></button>
@@ -38,7 +42,7 @@
 
 <main id="main">
 
-<!-- TODAY -->
+<!-- ================= TODAY ================= -->
 <section id="v-today" class="view">
  <div class="hero">
   <div class="hero-in">
@@ -50,6 +54,7 @@
       <button class="round" id="prev" aria-label="Previous day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button class="chip" id="goToday">Jump to today</button>
       <button class="round" id="next" aria-label="Next day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="chip soft" id="roughBtn" aria-pressed="false">Rough day?</button>
      </div>
     </div>
     <div class="ring" id="ring" role="img" aria-label="Progress">
@@ -57,12 +62,12 @@
      <div><b id="ringNum">0</b><small id="ringSub">of 0 done</small></div>
     </div>
    </div>
-   <div class="week" id="week"></div>
+   <div class="week" id="weekStrip"></div>
    <div class="say">
     <button class="mic" id="mic" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="micLab">Just say it</span></button>
     <form id="sayForm" autocomplete="off">
      <label for="sayIn" class="sr">Tell Murmur about your day</label>
-     <input id="sayIn" placeholder="did my walk, call mum at 6pm, move dentist to friday">
+     <input id="sayIn" placeholder="did my walk, drank 2 glasses, call mum at 6pm">
      <button type="submit" class="go" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </form>
    </div>
@@ -70,9 +75,15 @@
   </div>
  </div>
 
+ <div class="minimum" id="minimumBox" hidden>
+  <svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z" fill="currentColor"/></svg>
+  <div><h2>Minimum mode</h2><p>Rough days happen. Today only asks for three things: one task, some water, and an early night. Everything else can wait.</p></div>
+  <button class="btn ghost" id="roughOff">Back to full day</button>
+ </div>
+
  <div class="cols">
   <div class="col">
-   <div class="card">
+   <div class="card glass">
     <div class="card-h"><h2>Plan</h2><span class="muted" id="planSub"></span></div>
     <div id="tasks"></div>
     <form id="addForm" class="add" autocomplete="off">
@@ -86,32 +97,185 @@
   </div>
   <div class="col">
    <div class="coach" id="coach"></div>
-   <div class="card">
+   <div class="card glass" data-full>
     <div class="card-h"><h2>Check-in</h2><span class="muted" id="ckSub"></span></div>
     <p class="lab">Energy</p><div class="scale" id="energy"></div>
     <p class="lab">Mood</p><div class="scale" id="mood"></div>
-    <div class="sleep"><label class="lab" for="sleep">Hours slept</label>
-     <div class="stepper"><button type="button" id="sleepDn" aria-label="Less sleep">−</button><input id="sleep" type="number" inputmode="decimal" min="0" max="16" step="0.5" placeholder="–"><button type="button" id="sleepUp" aria-label="More sleep">+</button></div>
-    </div>
     <p class="cyc" id="cycleLine" hidden></p>
    </div>
-   <div class="star card">
-    <p class="lab">Daily star reading · for fun</p>
-    <h3 id="starSign"></h3>
-    <p id="starText"></p>
+  </div>
+ </div>
+
+ <h2 class="sect">Your day</h2>
+ <div class="life">
+  <!-- Sleep -->
+  <article class="card glass lc" id="cSleep">
+   <header><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span><h3>Sleep</h3><span class="status" id="sleepStatus"></span><button class="tip" data-tip="sleep" aria-label="Sleep coach tip">Tip</button></header>
+   <p class="goalline" id="sleepGoal"></p>
+   <div class="dial" id="dial">
+    <svg viewBox="-6 0 252 142" id="dialSvg" role="slider" tabindex="0" aria-label="Hours slept" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0">
+     <g id="dialTicks"></g>
+     <path id="dialArc" d="" class="dial-fill"/>
+     <circle id="dialKnob" r="11" class="dial-knob"/>
+     <text x="4" y="138" class="dial-lab">Poor</text><text x="34" y="34" class="dial-lab" text-anchor="end">Fair</text><text x="206" y="34" class="dial-lab">Good</text><text x="236" y="138" class="dial-lab" text-anchor="end">Great</text>
+    </svg>
+    <div class="dial-num"><b id="sleepNum">–</b><span>h</span></div>
    </div>
-   <div class="quick">
-    <button class="qk q1" data-tab="move"><b>12-min workout</b><span id="qkWk">No equipment</span></button>
-    <button class="qk q2" data-tab="move"><b>7-day challenge</b><span id="qkCh">Pick a habit</span></button>
+   <div class="row between"><span class="muted" id="sleepTimes"></span><button class="link" id="exactBtn">Exact times</button></div>
+   <div class="exact" id="exactBox" hidden>
+    <label>Bed<input type="time" id="bedIn"></label><label>Up<input type="time" id="wakeIn"></label>
+   </div>
+   <div id="sleepHabits" class="habits"></div>
+  </article>
+
+  <!-- Water & food -->
+  <article class="card glass lc" id="cWater" data-keep>
+   <header><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span><h3>Food &amp; water</h3><span class="status" id="waterStatus"></span><button class="tip" data-tip="water" aria-label="Food coach tip">Tip</button></header>
+   <div class="waterrow">
+    <div class="glassbox" aria-hidden="true">
+     <svg viewBox="0 0 100 130"><defs><clipPath id="gclip"><path d="M14 6h72l-8 116a6 6 0 0 1-6 5H28a6 6 0 0 1-6-5z"/></clipPath></defs>
+      <g clip-path="url(#gclip)"><rect x="0" y="0" width="100" height="130" class="gbg"/><g id="waterG"><path class="wave" d="M-100 10 Q-75 0 -50 10 T0 10 T50 10 T100 10 T150 10 T200 10 V140 H-100z"/></g></g>
+      <path d="M14 6h72l-8 116a6 6 0 0 1-6 5H28a6 6 0 0 1-6-5z" class="gline"/></svg>
+    </div>
+    <div class="wstats">
+     <p class="big"><b id="wGlasses">0</b> of <span id="wGoal">8</span> glasses</p>
+     <p class="muted" id="wLitres">0 of 2 L</p>
+     <div class="dashes" id="wDashes"></div>
+     <div class="row"><button class="btn ghost sm" id="addGlass">+ glass</button><button class="btn ghost sm" id="addBottle">+ bottle</button><button class="btn ghost sm" id="undoWater">Undo</button></div>
+    </div>
+   </div>
+   <div id="foodHabits" class="habits" data-full></div>
+  </article>
+
+  <!-- Move -->
+  <article class="card glass lc" id="cMove" data-full>
+   <header><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg></span><h3>Move my body</h3><span class="status" id="moveStatus"></span><button class="tip" data-tip="move" aria-label="Fitness coach tip">Tip</button></header>
+   <p class="goalline" id="moveGoal"></p>
+   <label class="lab" for="slideIn" id="slideLab">Slide when you've done your workout</label>
+   <div class="slide" id="slideBox"><input type="range" id="slideIn" min="0" max="100" value="0"><span id="slideTx">Workout</span></div>
+   <div class="row between steps"><label for="stepsIn" class="lab" style="margin:0">Steps today</label><input id="stepsIn" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+   <div id="moveHabits" class="habits"></div>
+   <div class="row"><button class="link" data-tab="move">Quick workout →</button></div>
+  </article>
+
+  <!-- Habit of the week -->
+  <article class="card glass lc" data-full>
+   <header><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9M12 12c0-4 3-7 7-7 0 4-3 7-7 7zM12 14c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5z"/></svg></span><h3>Habit of the week</h3></header>
+   <div id="habitBox"></div>
+  </article>
+
+  <!-- Supplements -->
+  <article class="card glass lc" data-full>
+   <header><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.5 8.3l5 7.4"/></svg></span><h3>Supplements</h3></header>
+   <div id="suppBox"></div>
+  </article>
+
+  <!-- Streaks -->
+  <article class="card glass lc" data-full>
+   <header><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-8.5z"/></svg></span><h3>Streaks</h3></header>
+   <div id="streakBox"></div>
+  </article>
+
+  <!-- Thought -->
+  <article class="card lc thought" data-keep>
+   <p class="lab">Thought of the day</p>
+   <p class="quote" id="thought"></p>
+  </article>
+
+  <!-- Stars -->
+  <article class="card lc starcard" data-full>
+   <p class="lab">Your stars today · just for fun</p>
+   <h3 id="starSign"></h3>
+   <p id="starText"></p>
+   <button class="link" data-tab="stars" id="starLink">Open your stars →</button>
+  </article>
+
+  <!-- Side quest -->
+  <article class="card glass lc" data-full>
+   <header><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><h3>Side quest</h3></header>
+   <p class="questtx" id="questTx"></p>
+   <div class="row"><button class="btn" id="questDone">Done</button><button class="btn ghost" id="questNext">Another one</button></div>
+  </article>
+
+  <!-- Calm -->
+  <article class="card glass lc" data-keep>
+   <header><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0M3 17c2-3 4-3 6 0s4 3 6 0 4-3 6 0M3 7c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/></svg></span><h3>Calm mind</h3><span class="status" id="calmStatus"></span></header>
+   <p class="muted">One minute of box breathing: in 4, hold 4, out 4, hold 4.</p>
+   <div class="row"><button class="btn hot" id="breathe">Breathe for 1 minute</button></div>
+  </article>
+ </div>
+</section>
+
+<!-- ================= WEEK ================= -->
+<section id="v-week" class="view" hidden>
+ <div class="pagehead">
+  <h1 id="wkTitle">This week</h1>
+  <div class="daynav dark">
+   <button class="round" id="wPrev" aria-label="Previous week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+   <button class="chip" id="wToday">This week</button>
+   <button class="round" id="wNext" aria-label="Next week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+ </div>
+ <p class="muted" style="margin:-10px 0 14px">Tap an empty slot to add. Drag a block to move it. Tap a block to open it.</p>
+ <div class="wgwrap card glass">
+  <div class="wg" id="wg"></div>
+ </div>
+ <div class="wanytime card glass"><div class="card-h"><h2>Anytime this week</h2></div><div id="wAny" class="anygrid"></div></div>
+ <div class="card glass">
+  <div class="card-h"><h2>Calendars</h2></div>
+  <p class="muted">Bring events in from Google or Apple Calendar with an .ics file, or send your Murmur plan to them.</p>
+  <div class="row" style="margin-top:12px">
+   <label class="btn ghost file">Import .ics<input type="file" id="icsIn" accept=".ics,text/calendar"></label>
+   <button class="btn ghost" id="icsOut">Export .ics</button>
+  </div>
+  <p class="muted" id="icsMsg" style="margin-top:10px"></p>
+  <details class="how"><summary>How do I get an .ics file?</summary>
+   <p><b>Google Calendar</b> (on a computer): Settings → Import &amp; export → Export. Unzip and pick the calendar file.</p>
+   <p><b>Apple Calendar</b> (Mac): File → Export → Export…</p>
+   <p>To add Murmur tasks to your calendar, tap Export .ics and open the file. Your phone or computer will offer to add the events.</p>
+  </details>
+ </div>
+</section>
+
+<!-- ================= LISTS & NOTES ================= -->
+<section id="v-lists" class="view" hidden>
+ <div class="pagehead"><h1>Lists &amp; notes</h1>
+  <div class="seg" id="lnSeg"><button data-ln="lists" aria-pressed="true">Lists</button><button data-ln="notes" aria-pressed="false">Notes</button></div>
+ </div>
+ <div id="listsPane">
+  <div class="chips" id="listTabs"></div>
+  <div class="card glass">
+   <form id="liForm" class="add" autocomplete="off" style="margin-top:0"><label for="liIn" class="sr">New item</label><input id="liIn" placeholder="Add to list"><button class="btn">Add</button></form>
+   <div id="liItems"></div>
+   <div class="row between" style="margin-top:14px"><button class="link" id="liClear">Clear ticked items</button><button class="link" id="liDel">Delete this list</button></div>
+  </div>
+ </div>
+ <div id="notesPane" hidden>
+  <div class="notes">
+   <div class="notelist card glass">
+    <div class="row between"><label for="noteSearch" class="sr">Search notes</label><input id="noteSearch" placeholder="Search notes" style="flex:1"><button class="btn hot" id="noteNew">New</button></div>
+    <div id="noteList"></div>
+   </div>
+   <div class="noteed card glass" id="noteEd">
+    <label for="noteTitle" class="sr">Title</label><input id="noteTitle" class="nt" placeholder="Title">
+    <label for="noteBody" class="sr">Note</label><textarea id="noteBody" placeholder="Write anything…"></textarea>
+    <div class="row between"><span class="muted" id="noteMeta"></span><button class="link" id="noteDel">Delete note</button></div>
    </div>
   </div>
  </div>
 </section>
 
-<!-- CALENDAR -->
+<!-- ================= GOALS ================= -->
+<section id="v-goals" class="view" hidden>
+ <div class="pagehead"><h1>Goals</h1><span class="pill" id="goalCount"></span></div>
+ <form id="goalForm" class="add card glass" autocomplete="off" style="margin:0 0 18px"><label for="goalIn" class="sr">New goal</label><input id="goalIn" placeholder="A goal for this year, e.g. Run a 10k"><button class="btn hot">Add goal</button></form>
+ <div class="goals" id="goalList"></div>
+</section>
+
+<!-- ================= YEAR & INSIGHTS ================= -->
 <section id="v-calendar" class="view" hidden>
  <div class="pagehead">
-  <h1>Calendar</h1>
+  <h1>Year &amp; insights</h1>
   <div class="daynav dark">
    <button class="round" id="yPrev" aria-label="Previous year"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
    <b id="yLab" class="ylab">2027</b>
@@ -119,59 +283,105 @@
   </div>
  </div>
  <div class="stats" id="yStats"></div>
+ <div class="card glass insight">
+  <div class="card-h"><h2>My mind, last 12 weeks</h2><span class="muted">Energy from your check-ins</span></div>
+  <div class="heat" id="heat"></div>
+  <div class="minis" id="minis"></div>
+ </div>
  <div class="legend"><span><i class="l0"></i>Nothing planned</span><span><i class="l1"></i>Started</span><span><i class="l2"></i>Half done</span><span><i class="l3"></i>All done</span></div>
  <div class="months" id="months"></div>
 </section>
 
-<!-- MOVE -->
+<!-- ================= MOVE ================= -->
 <section id="v-move" class="view" hidden>
  <div class="pagehead"><h1>Move</h1></div>
  <div class="cols">
-  <div class="card wk">
-   <div class="card-h"><h2>12-minute workout</h2>
+  <div class="card glass wk">
+   <div class="card-h"><h2>Quick workout</h2>
     <div class="seg"><button id="wkFull" aria-pressed="true">No-gym</button><button id="wkSoft" aria-pressed="false">Gentle stretch</button></div></div>
+   <div class="seg lens" id="wkLen"><button data-len="5">5 min</button><button data-len="12" aria-pressed="true">12 min</button><button data-len="20">20 min</button></div>
    <div class="timer">
     <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" class="ring-bg"/><circle cx="100" cy="100" r="88" class="ring-fg" id="wkRing"/></svg>
-    <div><b id="clock">12:00</b><span id="wkNow">6 moves · 2 min each</span></div>
+    <div><b id="clock">12:00</b><span id="wkNow">6 moves</span></div>
    </div>
    <div class="row center"><button class="btn hot big" id="wkGo">Start</button><button class="btn ghost" id="wkSkip">Next move</button><button class="btn ghost" id="wkReset">Reset</button></div>
    <ol class="moves" id="wkList"></ol>
    <p class="muted" id="wkDone"></p>
   </div>
-  <div class="card"><div class="card-h"><h2>7-day challenge</h2></div><div id="chal"></div></div>
+  <div class="card glass"><div class="card-h"><h2>7-day challenge</h2></div><div id="chal"></div></div>
  </div>
 </section>
 
-<!-- MEDALS -->
+<!-- ================= STARS ================= -->
+<section id="v-stars" class="view" hidden>
+ <div class="starspage">
+  <h1>Your stars</h1>
+  <p class="muted center">Tell me when and where you were born. Just for fun, every day.</p>
+  <div class="card glass starform" id="starForm">
+   <label class="lab" for="dob">Date of birth</label><input type="date" id="dob">
+   <label class="lab" for="btime">Time (if you know it)</label><input type="time" id="btime">
+   <label class="lab" for="bcity">City</label><input id="bcity" placeholder="Where you were born">
+   <button class="btn light big" id="showSign">Show my sign</button>
+  </div>
+  <div id="starResult" hidden>
+   <div class="glyph" id="glyph"></div>
+   <h2 id="srSign"></h2>
+   <p class="muted center" id="srDates"></p>
+   <div class="card glass"><p class="lab" id="srDay"></p><p id="srToday"></p></div>
+   <div class="card glass"><p class="lab" id="srFor"></p><p id="srThought"></p></div>
+   <p class="muted center small">For fun only. Not advice on health, money or love.</p>
+   <div class="row center"><button class="link" id="changeBday">Change birthday</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= MEDALS ================= -->
 <section id="v-medals" class="view" hidden>
  <div class="pagehead"><h1>Medals</h1><span class="pill" id="medalCount"></span></div>
  <div class="medals" id="medals"></div>
 </section>
 
-<!-- ME -->
+<!-- ================= ME ================= -->
 <section id="v-me" class="view" hidden>
  <div class="pagehead"><h1>Me</h1></div>
+ <div class="morenav" aria-label="More sections">
+  <button data-tab="calendar">Year &amp; insights</button><button data-tab="move">Workout &amp; challenge</button><button data-tab="stars">Your stars</button><button data-tab="medals">Medals</button>
+ </div>
  <div class="cols">
   <div class="col">
-   <div class="card" id="syncCard">
+   <div class="card glass" id="syncCard">
     <div class="card-h"><h2>Your account on every device</h2></div>
     <div id="syncBody"></div>
    </div>
+   <div class="card glass">
+    <div class="card-h"><h2>Daily goals</h2></div>
+    <div class="goalgrid">
+     <label>Sleep at least (h)<input type="number" id="gSleepMin" min="4" max="12" step="0.5"></label>
+     <label>Sleep up to (h)<input type="number" id="gSleepMax" min="4" max="14" step="0.5"></label>
+     <label>Water (glasses)<input type="number" id="gWater" min="1" max="20"></label>
+     <label>Glass size (ml)<input type="number" id="gGlass" min="100" max="600" step="50"></label>
+     <label>Bottle size (ml)<input type="number" id="gBottle" min="250" max="1500" step="50"></label>
+     <label>Workouts a week<input type="number" id="gWorkouts" min="0" max="14"></label>
+     <label>Steps a day<input type="number" id="gSteps" min="0" max="50000" step="500"></label>
+    </div>
+    <p class="lab">Daily habits (one per line)</p>
+    <label class="sub" for="hSleep">Sleep</label><textarea id="hSleep" rows="2"></textarea>
+    <label class="sub" for="hFood">Food</label><textarea id="hFood" rows="2"></textarea>
+    <label class="sub" for="hMove">Move</label><textarea id="hMove" rows="2"></textarea>
+   </div>
   </div>
   <div class="col">
-   <div class="card">
+   <div class="card glass">
     <div class="card-h"><h2>About you</h2></div>
     <label class="lab" for="name">Your name</label>
     <input id="name" placeholder="For the greeting">
-    <label class="lab" for="sign">Star sign</label>
-    <select id="sign"></select>
     <label class="switch"><input type="checkbox" id="cycOn"><span></span>Adapt my plan to my cycle</label>
     <div id="cycBox">
      <label class="lab" for="cycStart">First day of last period</label><input type="date" id="cycStart">
      <label class="lab" for="cycLen">Usual cycle length (days)</label><input type="number" id="cycLen" min="20" max="45" inputmode="numeric">
     </div>
    </div>
-   <div class="card">
+   <div class="card glass">
     <div class="card-h"><h2>Look</h2></div>
     <div class="seg" id="themeSeg"><button data-th="auto">Auto</button><button data-th="light">Light</button><button data-th="dark">Dark</button></div>
     <div class="card-h" style="margin-top:20px"><h2>Backup</h2></div>
@@ -183,6 +393,22 @@
 </section>
 
 </main>
+</div>
+
+<!-- modal -->
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+ <div class="mbox card glass">
+  <h2 id="mTitle">Add</h2>
+  <div id="mBody"></div>
+  <div class="row end" id="mActs"></div>
+ </div>
+</div>
+<!-- breathing -->
+<div class="breath" id="breath" hidden>
+ <div class="bcircle" id="bcircle"></div>
+ <p class="bword" id="bword">Breathe in</p>
+ <p class="muted" id="bleft"></p>
+ <button class="btn ghost" id="bstop">Stop</button>
 </div>
 <div class="toast" id="toast" hidden><span id="toastTx"></span><button id="toastUndo">Undo</button></div>
 <script src="app.js"></script>
