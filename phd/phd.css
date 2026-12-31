@@ -256,3 +256,7 @@ td.name{font-weight:600;white-space:nowrap}
  .p-pick{flex:1 1 auto;min-width:0;font-size:15px;padding:0 10px}
  .hero-in{gap:14px}
 }
+
+/* file buttons are labels: give them a real tap size */
+label.btn{min-height:48px;padding:0 22px;cursor:pointer}
+label.btn.file{display:inline-flex;align-items:center;justify-content:center}

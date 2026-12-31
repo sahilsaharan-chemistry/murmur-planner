@@ -733,7 +733,7 @@ async function sync() {
     if (fin.up) again = true;
     lastSync = now(); syncErr = ''; setSync('Synced', 'on');
     if (fin.down) fromRemote();
-    else if (!P && view === 'welcome') $('wMsg').textContent = 'Your gist has no plan yet. Load your plan file below.';
+    else if (!P && view === 'welcome') $('wMsg').textContent = 'Connected. Now tap Load my plan file and pick my-plan-2027.json.';
   } catch (e) {
     syncErr = navigator.onLine === false ? 'Offline. It will sync when you\u2019re back online.' : e.status === 401 ? 'GitHub rejected the key. Connect again with a new key.' : e.status === 404 ? 'Your gist wasn\u2019t found, or the key lacks the \u201cgist\u201d permission.' : (e.message || 'Sync failed');
     setSync(navigator.onLine === false ? 'Offline' : 'Sync problem', 'err');
