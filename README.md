@@ -25,6 +25,13 @@ Works in the browser on phone, laptop and iPad. No app store, no server, no subs
 
 Your data is stored in a secret gist on your own GitHub account (`murmur-planner.json`). Nothing is stored in this repo.
 
+## PhD planner (`phd/`)
+A separate day-by-day planner page, opened from Murmur's **PhD planner** button (on a phone: **Me → PhD planner**).
+- Today (schedule, focus, top 3, lab log, meals, evening review, coach), Week review, Gym log (weight and reps for every set, last time's numbers, best lifts), Plan, Track, Progress (year calendar and medals) and Setup.
+- Say or type updates such as "deep work done, bench 60 kg x 8, 62.5 x 6, lost 30 min". It works on the device, without any AI service.
+- It uses the same GitHub sign-in as Murmur and saves to `phd-planner.json` in the same secret gist.
+- The plan itself is not in this repo. You load your own plan file once, and from then on it lives only in your secret gist.
+
 ## Install like an app
 - **iPhone / iPad (Safari):** Share → Add to Home Screen.
 - **Android (Chrome):** menu → Install app.

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PhD planner · Murmur</title>
+<meta name="description" content="A day-by-day PhD planner that saves to your own secret GitHub gist, next to Murmur.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B0907">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PhD planner">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&family=Ms+Madi&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../app.css">
+<link rel="stylesheet" href="phd.css">
+</head>
+<body>
+<div class="shell">
+
+<aside class="side">
+ <div class="brand">
+  <svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#17151C"/><path d="M9 18v-4M13 21V11M17 23V9M21 20v-8M25 17v-2" stroke="#FF6FA8" stroke-width="2.4" stroke-linecap="round"/></svg>
+  <span>PhD planner</span>
+ </div>
+ <nav class="nav" aria-label="Views" id="nav">
+  <button data-v="today" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Today</span></button>
+  <button data-v="week"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Week</span></button>
+  <button data-v="gym"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M18 7v10M3 9.5v5M21 9.5v5M6 12h12"/></svg><span>Gym</span></button>
+  <button data-v="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Plan</span></button>
+  <button data-v="track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5M3.5 18l1.5 1.5 2.5-2.5"/></svg><span>Track</span></button>
+  <button data-v="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="15" r="6"/><path d="M8 3l2.5 6M16 3l-2.5 6"/></svg><span>Progress</span></button>
+  <button data-v="setup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Setup</span></button>
+ </nav>
+ <a class="p-backside" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back to Murmur</a>
+ <button class="syncchip" id="syncChip" data-v="setup"><i></i><span id="syncTx">This device only</span></button>
+</aside>
+
+<main id="main">
+
+<!-- ================= WELCOME (no plan yet) ================= -->
+<section id="v-welcome" class="view" hidden>
+ <div class="hero"><div class="hero-in">
+  <p class="p-eyebrow"><a class="p-back" href="../">‹ Murmur</a><span>The beginning</span></p>
+  <h1>Your PhD</h1>
+  <p class="p-script">planner, one page a day</p>
+  <p class="p-lead">Your plan and everything you write here are saved in your own secret GitHub gist, next to Murmur's. The app's code holds nothing about you.</p>
+ </div></div>
+ <div class="cols">
+  <div class="col">
+   <div class="card glass">
+    <div class="card-h"><h2>1 · GitHub</h2></div>
+    <div id="wGh"></div>
+   </div>
+   <div class="card glass">
+    <div class="card-h"><h2>2 · Your plan file</h2></div>
+    <p class="muted">Load the plan file from our chat once. After that, every device that's signed in gets it from your gist.</p>
+    <div class="row" style="margin-top:12px"><label class="btn hot file">Load my plan file<input type="file" id="wFile" accept=".json,application/json"></label></div>
+    <p class="p-msg" id="wMsg" aria-live="polite"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= TODAY ================= -->
+<section id="v-today" class="view" hidden>
+ <div class="hero"><div class="hero-in">
+  <div class="hero-top">
+   <div>
+    <p class="p-eyebrow"><a class="p-back" href="../">‹ Murmur</a><span id="dsub"></span></p>
+    <h1 id="dtitle">Today</h1>
+    <p class="p-script" id="dscript"></p>
+   </div>
+   <div class="ring" role="img" id="ring" aria-label="Today's progress">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="ring-bg"/><circle cx="60" cy="60" r="50" class="ring-fg" id="ringFg" stroke-dasharray="314.16" stroke-dashoffset="314.16"/></svg>
+    <div><b id="ringNum">0</b><small id="ringSub">of 11 done</small></div>
+   </div>
+  </div>
+  <div class="daynav p-dnav">
+   <button class="round" id="prev" aria-label="Previous day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+   <button class="chip" id="tod">Today</button>
+   <button class="round" id="next" aria-label="Next day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+   <input type="date" id="pick" class="p-pick" aria-label="Pick a date">
+  </div>
+  <div class="week" id="wstrip" aria-label="This week"></div>
+  <div class="say">
+   <button class="mic" id="mic" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="micLab">Just say it</span></button>
+   <form id="sayForm" autocomplete="off">
+    <label for="sayIn" class="sr">Tell the planner about your day</label>
+    <input id="sayIn" placeholder="gym done, weight 71.2, lost 30 min">
+    <button type="submit" class="go" id="sayGo" aria-label="Update"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+   </form>
+  </div>
+  <div class="p-sayrow"><p class="saymsg" id="sayMsg" aria-live="polite"></p><button class="chip" type="button" id="undo" hidden>Undo</button></div>
+  <p class="p-hint" id="sayHint"></p>
+  <div class="p-meta" id="dmeta"></div>
+  <p class="p-wt" id="wtarget"></p>
+  <p class="p-note" id="dnote"></p>
+ </div></div>
+
+ <div class="p-tgrid">
+  <div class="p-gs card glass"><details id="schedBox" open><summary><h2>Schedule</h2><span class="p-tog" id="schedTog">Hide</span><span id="schedNow"></span></summary>
+   <ol class="p-sched" id="sched"></ol>
+   <p class="muted" id="schedNote" style="margin-top:10px"></p>
+  </details></div>
+  <div class="p-gc coach" id="coach" aria-live="polite"></div>
+  <fieldset id="fsDay" class="p-gf">
+   <div class="card glass p-focus"><div class="card-h"><h2>Today's focus</h2></div><div id="focus"></div>
+    <div id="top3"><span class="lab">My top 3</span>
+     <div class="p-trow"><input type="checkbox" id="c1" aria-label="Done: task 1"><input id="t1" placeholder="1 · the deep-work task"></div>
+     <div class="p-trow"><input type="checkbox" id="c2" aria-label="Done: task 2"><input id="t2" placeholder="2"></div>
+     <div class="p-trow"><input type="checkbox" id="c3" aria-label="Done: task 3"><input id="t3" placeholder="3"></div>
+    </div>
+    <div id="sunBox" hidden><p>Sunday: rest, cook, then do the weekly review.</p><button class="btn hot" id="toWeek" type="button">Open the weekly review</button></div>
+   </div>
+   <div class="card glass" id="labCard"><div class="card-h"><h2 id="labTitle">Lab plan</h2></div>
+    <div class="p-f2"><div><label class="lab" for="nb">Notebook #</label><input id="nb"></div><div><label class="lab" for="run">Run / sample</label><input id="run"></div></div>
+    <label class="lab" for="res">Result (a number)</label><input id="res" placeholder="yield, FE, ee, k …">
+   </div>
+   <div class="card glass"><div class="card-h"><h2 id="gymTitle">Gym</h2></div><ol class="p-gl" id="gymList"></ol><p class="p-rule" id="gymRule"></p><p class="p-home" id="gymHome"></p>
+    <div class="row" id="gymLog"><span class="muted" id="gymSum"></span><button class="btn hot" type="button" id="toGym">Log my sets</button></div>
+   </div>
+   <div class="card glass"><div class="card-h"><h2>Meals</h2></div><dl class="p-meals" id="meals"></dl><p class="muted" id="tgt" style="margin-top:10px"></p></div>
+   <div class="card glass"><div class="card-h"><h2>Evening · 3 minutes</h2></div>
+    <div class="p-habits" id="habits"></div>
+    <div class="p-f2" style="margin-top:4px">
+     <div><label class="lab" for="done">Done today</label><textarea id="done"></textarea></div>
+     <div><label class="lab" for="blocked">Blocked by / why</label><textarea id="blocked"></textarea></div>
+    </div>
+    <label class="lab" for="first">First task tomorrow</label><input id="first">
+    <div class="p-f2">
+     <div><label class="lab" for="lost">Time lost (min)</label><input id="lost" type="number" min="0" inputmode="numeric"></div>
+     <div><label class="lab" for="energy">Energy 1–5</label><select id="energy"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+     <div><label class="lab" for="weight">Weight (kg)</label><input id="weight" type="number" step="0.1" inputmode="decimal"></div>
+     <div><label class="lab" for="protein">Protein (g)</label><input id="protein" type="number" inputmode="numeric"></div>
+    </div>
+   </div>
+   <div class="card glass"><div class="card-h"><h2>Notes · updates</h2></div>
+    <textarea id="notes" style="min-height:110px"></textarea>
+   </div>
+  </fieldset>
+ </div>
+</section>
+
+<!-- ================= WEEK ================= -->
+<section id="v-week" class="view" hidden>
+ <div class="pagehead"><div><p class="p-eyebrow">The week</p><h1 id="wtitle">Week</h1><p class="p-wt dark" id="wtgt"></p></div>
+  <div class="daynav dark"><button class="round" id="wprev" aria-label="Previous week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="chip" id="wthis">This week</button><button class="round" id="wnext" aria-label="Next week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ </div>
+ <div class="cols">
+  <div class="card glass"><div class="card-h"><h2>Days</h2></div><ul class="p-days" id="wdays"></ul></div>
+  <div class="col">
+   <fieldset id="fsWeek">
+    <div class="card glass"><div class="card-h"><h2>Weekly review · 20 minutes</h2></div>
+     <label class="lab" for="hit">Weekly target hit?</label><select id="hit"><option value=""></option><option value="yes">Yes</option><option value="partly">Partly</option><option value="no">No</option></select>
+     <label class="lab" for="why">Why / what happened</label><textarea id="why"></textarea>
+     <div class="p-f2">
+      <div><label class="lab" for="dwh">Deep-work hours</label><input id="dwh" type="number" step="0.5" inputmode="decimal"></div>
+      <div><label class="lab" for="exps">Experiments</label><input id="exps" type="number" inputmode="numeric"></div>
+      <div><label class="lab" for="gyms">Gym sessions (of 6)</label><input id="gyms" type="number" inputmode="numeric"></div>
+      <div><label class="lab" for="avgw">Avg weight (kg)</label><input id="avgw" type="number" step="0.1" inputmode="decimal"></div>
+     </div>
+     <label class="lab" for="win">Biggest win</label><input id="win">
+     <label class="lab" for="leak">Biggest time leak</label><input id="leak">
+     <label class="lab" for="change">One change next week</label><input id="change">
+    </div>
+   </fieldset>
+   <p class="p-wt dark" id="wnextT"></p>
+  </div>
+ </div>
+</section>
+
+<!-- ================= GYM ================= -->
+<section id="v-gym" class="view" hidden>
+ <div class="pagehead"><div><p class="p-eyebrow" id="gEye">The gym</p><h1 id="gTitle">Gym</h1><p class="p-script p-dk" id="gDate"></p></div>
+  <div class="daynav dark"><button class="round" id="gprev" aria-label="Previous day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="chip" id="gtod">Today</button><button class="round" id="gnext" aria-label="Next day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ </div>
+ <div class="cols">
+  <div class="col">
+   <p class="p-rule" id="gRule"></p>
+   <div id="gEx"></div>
+   <div class="card glass" id="gAlsoCard"><div class="card-h"><h2>Also today</h2></div><ul class="p-gl" id="gAlso"></ul></div>
+   <div id="gExtra"></div>
+   <div class="row"><button class="btn ghost" type="button" id="gAdd">+ Add an exercise</button></div>
+   <div class="card glass"><div class="card-h"><h2>Session notes</h2></div><label class="sr" for="gnote">Session notes</label><textarea id="gnote" placeholder="How it felt, form cues, what to change next time"></textarea></div>
+  </div>
+  <div class="col">
+   <div class="card glass"><div class="card-h"><h2>Recent sessions</h2></div><ul class="p-days p-gh2" id="gHist"></ul></div>
+   <div class="card glass"><div class="card-h"><h2>Best lifts</h2></div><div id="gBest"></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= PLAN ================= -->
+<section id="v-plan" class="view" hidden>
+ <div class="pagehead"><div><p class="p-eyebrow">The plan</p><h1 id="planTitle">The plan</h1><p class="muted" id="planIntro"></p></div></div>
+ <div class="cols">
+  <div class="card glass"><div class="card-h"><h2>Weekly targets</h2></div><ul class="p-days p-wl" id="plist"></ul></div>
+  <div class="col">
+   <div class="card glass p-done" id="doneCard"><div class="card-h"><h2>What "done" means</h2></div><div id="doneBody"></div></div>
+   <div class="card glass"><div class="card-h"><h2>Milestones</h2></div><ul class="p-days p-msl" id="mlist"></ul></div>
+   <div class="card glass" id="rulesCard"><div class="card-h"><h2>Non-negotiables</h2></div><ol class="p-gl" id="rules"></ol></div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= TRACK ================= -->
+<section id="v-track" class="view" hidden>
+ <div class="pagehead"><div><p class="p-eyebrow">The trackers</p><h1>Milestones &amp; body</h1><p class="muted" id="trackIntro"></p></div></div>
+ <fieldset id="fsTrack">
+  <div class="card glass p-mb"><div class="card-h"><h2>Body check-ins</h2></div><div class="p-scroll"><table id="tbody"></table></div></div>
+  <div class="card glass p-mb" id="papCard"><div class="card-h"><h2>Papers</h2></div><div class="p-scroll"><table id="tpap"></table></div></div>
+  <div id="tlists"></div>
+ </fieldset>
+</section>
+
+<!-- ================= PROGRESS ================= -->
+<section id="v-progress" class="view" hidden>
+ <div class="pagehead"><div><p class="p-eyebrow">The progress</p><h1>How it’s going</h1><p class="muted">Counted from the days you've filled in.</p></div></div>
+ <div id="prog"></div>
+</section>
+
+<!-- ================= SETUP ================= -->
+<section id="v-setup" class="view" hidden>
+ <div class="pagehead"><div><p class="p-eyebrow">The setup</p><h1>Setup</h1><p class="muted">Fill these in whenever you know them. Every day's schedule updates as soon as you change them. Nothing here is required.</p></div></div>
+ <div class="morenav p-more"><a class="btn ghost" href="../">‹ Back to Murmur</a></div>
+ <div class="cols">
+  <div class="col">
+   <fieldset id="fsSet">
+    <div class="card glass"><div class="card-h"><h2>Fixed weekly blocks</h2></div>
+     <p class="muted">Teaching, teaching prep, instructors' meeting, group meeting: anything that repeats every week. They apply to lab days between the dates below (leave the dates empty for all year) and cut into whatever was planned at that time.</p>
+     <div id="cms" style="margin-top:12px"></div>
+     <button class="btn ghost" id="addc" type="button">Add a fixed block</button>
+     <div class="p-f2"><div><label class="lab" for="termStart">From</label><input type="date" id="termStart"></div><div><label class="lab" for="termEnd">Until</label><input type="date" id="termEnd"></div></div>
+    </div>
+    <div class="card glass"><div class="card-h"><h2>Key dates</h2></div>
+     <div class="p-f2"><div><label class="lab" for="event" id="eventLab">Big event date</label><input type="date" id="event"></div><div><label class="lab" for="homeUntil">Last day at home</label><input type="date" id="homeUntil"></div><div><label class="lab" for="travel">Travel day</label><input type="date" id="travel"></div></div>
+    </div>
+    <div class="card glass"><div class="card-h"><h2>Body</h2></div>
+     <div class="p-f2"><div><label class="lab" for="bw">Body weight (kg), 3-morning average</label><input id="bw" type="number" step="0.1" inputmode="decimal"></div>
+      <div><label class="lab" for="gymAt">Gym start (2 h)</label><select id="gymAt"><option value="16:00">4:00 PM</option><option value="17:00">5:00 PM</option><option value="18:00">6:00 PM</option><option value="19:00">7:00 PM</option></select></div></div>
+     <p id="targets" style="margin-top:12px"></p>
+    </div>
+   </fieldset>
+  </div>
+  <div class="col">
+   <div class="card glass" id="syncCard"><div class="card-h"><h2>Sync with GitHub</h2></div><div id="syncBody"></div></div>
+   <div class="card glass"><div class="card-h"><h2>Your plan file</h2></div>
+    <p class="muted" id="planInfo"></p>
+    <div class="row" style="margin-top:12px"><label class="btn ghost file">Load a new plan file<input type="file" id="sFile" accept=".json,application/json"></label><button class="btn ghost" id="backup" type="button">Download a backup</button></div>
+    <p class="p-msg" id="sMsg" aria-live="polite"></p>
+   </div>
+   <div class="card glass"><div class="card-h"><h2>Look</h2></div><p class="muted">Gold, black and amber, from your template. It turns dark when your phone is in dark mode.</p></div>
+  </div>
+ </div>
+</section>
+
+</main>
+</div>
+<script src="phd.js"></script>
+</body>
+</html>
