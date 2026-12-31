@@ -109,6 +109,13 @@
    <p class="muted" id="schedNote" style="margin-top:10px"></p>
   </details></div>
   <div class="p-gc coach" id="coach" aria-live="polite"></div>
+  <div class="p-gg card glass p-gita" id="gitaCard">
+   <div class="card-h"><h2>How do you feel?</h2></div>
+   <p class="muted" id="gIntro">Tap a feeling and get a verse from the Bhagavad Gita, in English.</p>
+   <div class="p-feels" id="gFeels" role="group" aria-label="How do you feel?"></div>
+   <div id="gVerse" aria-live="polite"></div>
+   <details class="p-gkept" id="gKeptBox" hidden><summary id="gKeptSum">Kept verses</summary><ul id="gKept"></ul></details>
+  </div>
   <fieldset id="fsDay" class="p-gf">
    <div class="card glass p-focus"><div class="card-h"><h2>Today's focus</h2></div><div id="focus"></div>
     <div id="top3"><span class="lab">My top 3</span>
@@ -262,6 +269,7 @@
 
 </main>
 </div>
+<script src="gita.js"></script>
 <script src="phd.js"></script>
 </body>
 </html>

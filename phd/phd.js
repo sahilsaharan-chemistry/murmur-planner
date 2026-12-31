@@ -38,7 +38,7 @@ function changed() {
 
 /* ================= plan + settings ================= */
 let P = null, planU = -1, Y = 2027, START, END, W1, LAST, NDAYS, WMAX = 52;
-const DEF = { voice: 0, commit: [], termStart: '', termEnd: '', event: '', weight: '', gym: '18:00', homeUntil: '', travel: '' };
+const DEF = { voice: 0, commit: [], termStart: '', termEnd: '', event: '', weight: '', gym: '18:00', homeUntil: '', travel: '', gitaKept: [] };
 let S = { ...DEF };
 const REQ = ['weeks', 'wp', 'jan', 'sessions', 'dowSession', 'meals', 'breakfast', 'late', 'homeMeals', 'homeAlt', 'holidays', 'deload', 'sprint'];
 const validPlan = x => x && typeof x === 'object' && REQ.every(k => k in x) && x.weeks[0];
@@ -168,7 +168,7 @@ const SETF = ['termStart', 'termEnd', 'event', 'homeUntil', 'travel'];
 const META = ['date', 'updated', 'u'];
 const val = el => el.type === 'checkbox' ? el.checked : el.value;
 const put = (el, v) => { if (!el || document.activeElement === el) return; if (el.type === 'checkbox') el.checked = !!v; else if (el.value !== String(v ?? '')) el.value = v ?? ''; };
-const filledRec = D => !!D && Object.keys(D).some(k => !META.includes(k) && D[k] !== '' && D[k] !== false);
+const filledRec = D => !!D && Object.keys(D).some(k => !META.includes(k) && k !== 'gita' && D[k] !== '' && D[k] !== false);
 function fillDay() { const D = DB.days[iso(cur)] || {}; DAYF.forEach(k => put($(k), D[k])); }
 function fillWeek() { const W = DB.weeks['w' + curW] || {}; WEEKF.forEach(k => put($(k), W[k])); }
 function putDay(s, D) { DB.days[s] = { ...D, date: s, u: now() }; }
@@ -251,7 +251,7 @@ function renderDay() {
   else { const [b, l, sn, dn] = P.meals[dow(d)]; M = [['B', P.breakfast[b]], ['L', l], ['S', '4:30 · ' + sn], ['D', dn], ['+', P.late]]; }
   $('meals').innerHTML = M.map(([k, x]) => `<dt>${k}</dt><dd>${x}</dd>`).join('');
   $('notes').placeholder = 'Anything worth remembering: results, ideas, what ' + (P.advisor || 'your advisor') + ' said…';
-  renderTargets(); fillDay(); renderCoach(); renderRing();
+  renderTargets(); fillDay(); renderCoach(); renderRing(); renderGita();
 }
 function renderRing() {
   const D = DB.days[iso(cur)] || {}, tops = !$('top3').hidden;
@@ -498,6 +498,46 @@ $('v-gym').addEventListener('click', e => {
   }
 });
 
+/* ================= Gita: a verse for how you feel ================= */
+const GITA = window.GITA || { verses: {}, feelings: [] };
+const FEEL = Object.fromEntries(GITA.feelings.map(f => [f[0], f]));
+const ALLV = Object.keys(GITA.verses), SPK = { K: 'Krishna', A: 'Arjuna', S: 'Sanjaya' };
+let gitaPick = false;
+function pickVerse(f, not) {
+  const L = FEEL[f] ? FEEL[f][2] : ALLV;
+  if (L.length < 2) return L[0];
+  if (FEEL[f] && L.includes(not)) return L[(L.indexOf(not) + 1) % L.length]; // "Another verse" walks through the list
+  let v; do v = L[Math.floor(Math.random() * L.length)]; while (v === not);
+  return v;
+}
+const kept = () => (Array.isArray(S.gitaKept) ? S.gitaKept : []).filter(v => GITA.verses[v]);
+function setGita(f, v) { const s = iso(cur); putDay(s, { ...(DB.days[s] || {}), gita: { f, v } }); changed(); gitaPick = false; renderGita(); }
+function renderGita() {
+  if (!$('gitaCard')) return;
+  const g = obj((DB.days[iso(cur)] || {}).gita), V = GITA.verses[g.v], K = kept(), showChips = !V || gitaPick;
+  $('gFeels').hidden = !showChips; $('gIntro').hidden = !!V && !gitaPick;
+  $('gFeels').innerHTML = showChips ? [['any', 'Surprise me'], ...GITA.feelings].map(([id, l]) => `<button type="button" class="p-feel${id === 'any' ? ' any' : ''}${g.f === id && V ? ' on' : ''}" data-feel="${id}" aria-pressed="${g.f === id && !!V}">${esc(l)}</button>`).join('') : '';
+  if (V) {
+    const isK = K.includes(g.v), lab = FEEL[g.f] ? 'For \u201c' + FEEL[g.f][1].toLowerCase() + '\u201d' : g.f === 'kept' ? 'From your kept verses' : 'A verse for today';
+    $('gVerse').innerHTML = `<figure class="p-verse"><p class="p-eyebrow">${esc(lab)}</p><blockquote>\u201c${esc(V[1])}\u201d</blockquote>` +
+      `<figcaption>${esc(SPK[V[0]] || '')} \u00b7 Bhagavad Gita ${esc(g.v)}</figcaption></figure><p class="p-vtoday"><b>Today:</b> ${esc(V[2])}</p>` +
+      `<div class="row p-grow"><button class="btn" type="button" data-gact="next">Another verse</button><button class="btn ghost${isK ? ' on' : ''}" type="button" data-gact="keep" aria-pressed="${isK}">${isK ? '\u2665 Kept' : '\u2661 Keep'}</button>${gitaPick ? '' : '<button class="p-gch" type="button" id="gChange">Change feeling</button>'}</div>`;
+  } else $('gVerse').innerHTML = '';
+  $('gKeptBox').hidden = !K.length;
+  $('gKeptSum').textContent = 'Kept verses (' + K.length + ')';
+  $('gKept').innerHTML = K.map(v => `<li><button type="button" class="p-kv" data-gshow="${esc(v)}"><b>${esc(v)}</b> ${esc(GITA.verses[v][1].slice(0, 90))}${GITA.verses[v][1].length > 90 ? '\u2026' : ''}</button><button type="button" class="p-kx" data-gdrop="${esc(v)}" aria-label="Remove verse ${esc(v)}">\u00d7</button></li>`).join('');
+}
+$('gitaCard').onclick = e => {
+  const t = e.target, g = obj((DB.days[iso(cur)] || {}).gita);
+  const f = t.closest('[data-feel]'); if (f) { const id = f.dataset.feel; setGita(id, pickVerse(id, g.v)); return; }
+  if (t.closest('#gChange')) { gitaPick = true; renderGita(); return; }
+  const a = t.closest('[data-gact]')?.dataset.gact;
+  if (a === 'next') { setGita(g.f === 'kept' ? 'any' : g.f, pickVerse(g.f, g.v)); return; }
+  if (a === 'keep' && g.v) { const K = kept(); S.gitaKept = K.includes(g.v) ? K.filter(v => v !== g.v) : [...K, g.v]; saveSet(); renderGita(); return; }
+  const sh = t.closest('[data-gshow]'); if (sh) { setGita('kept', sh.dataset.gshow); $('gitaCard').scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
+  const dr = t.closest('[data-gdrop]'); if (dr) { S.gitaKept = kept().filter(v => v !== dr.dataset.gdrop); saveSet(); renderGita(); }
+};
+
 /* ================= coach ================= */
 function renderCoach() {
   const s = iso(cur), D = DB.days[s] || {}, typ = dayType(cur), t = tasks(cur), L = [], A = [];
@@ -555,11 +595,27 @@ function whenTo(w) {
   if (i >= 0) { const n = (i - cur.getDay() + 7) % 7 || 7; return iso(add(cur, n)); }
   return null;
 }
-const blankPatch = () => ({ set: {}, append: {}, move: [], add: [], gx: [] });
+const blankPatch = () => ({ set: {}, append: {}, move: [], add: [], gx: [], gita: '' });
 const LIFT = /\b(bench|incline|squat|split squat|row|ohp|overhead|shoulder press|press|deadlift|rdl|romanian|leg press|leg curl|curls?|pull[- ]?ups?|pulldown|lat|hip thrust|lunge|lateral|raise|fly|dip|triceps?|biceps?|calf)\b/;
 const words = s => new Set(String(s || '').toLowerCase().replace(/<[^>]+>/g, ' ').split(/[^a-z0-9]+/).filter(w => w.length >= 4));
 const DAYW = '(today|tonight|tomorrow|next week|mon\\w*|tue\\w*|wed\\w*|thu\\w*|fri\\w*|sat\\w*|sun\\w*)';
 const TN = '(?:#|number\\s+)?([123]|one|two|three)';
+// "feeling anxious", "I'm so overwhelmed": pick a Gita verse for that feeling
+const FEELW = [[/anxious|nervous|worried|stressed|tense|panick?(?:y|ing)/, 'anxious'], [/overwhelmed|swamped|drowning|burn(?:ed|t) out|burnout/, 'overwhelmed'], [/scared|afraid|frightened|terrified|fearful/, 'fail'],
+  [/sad|upset|heartbroken|depressed|miserable|crying/, 'sad'], [/angry|annoyed|frustrated|irritated|furious|pissed/, 'angry'], [/hurt|offended|insulted|betrayed|disrespected/, 'hurt'],
+  [/lost|confused|unsure|directionless/, 'lost'], [/unmotivated|demotivated|lazy|tired|sluggish|drained/, 'unmotivated'], [/insecure|not good enough|like a failure|useless|stupid|dumb|like an? (?:imposter|impostor|fraud)/, 'doubt'],
+  [/jealous|envious|behind (?:everyone|others)/, 'compare'], [/distracted|unfocused|scattered|restless/, 'focus'], [/tempted/, 'tempted'], [/lonely|isolated|homesick/, 'lonely'],
+  [/guilty|ashamed/, 'guilty'], [/hopeless|defeated|like giving up|like quitting/, 'hopeless'], [/proud/, 'proud'], [/grateful|thankful|blessed/, 'grateful'], [/calm|peaceful|at peace/, 'steady']];
+const FEELSOFT = [[/down|low|blue/, 'sad'], [/alone/, 'lonely'], [/mad/, 'angry']]; // only after "feel", so "I'm low on solvent" is left alone
+const FEELPRE = '\\s+(?:(?:so|really|very|super|quite|pretty|extremely|too|kinda|a bit|a little|kind of|sort of|rather|totally)\\s+)*';
+function feelingIn(t) {
+  if (/\benergy\b/.test(t)) return '';
+  for (const [cue, L] of [['\\b(?:feel|feels|feeling|felt)', [...FEELW, ...FEELSOFT]], ["\\b(?:i\\s*'?m|i am|im)", FEELW]]) {
+    const m = t.match(new RegExp(cue + FEELPRE + '(.*)$')); if (!m) continue;
+    const f = L.find(([re]) => new RegExp('^(?:' + re.source + ')\\b').test(m[1])); if (f) return f[1];
+  }
+  return '';
+}
 function localParse(text) {
   const p = blankPatch(), D = DB.days[iso(cur)] || {}, done = [], blocked = [], notes = []; let lastLift = '';
   const nbRe = P.nbPrefix ? new RegExp(P.nbPrefix.replace(/-+$/, '').split('-').map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('[-\\s]?') + '[-\\s]?(\\d+)', 'i') : null;
@@ -604,6 +660,7 @@ function localParse(text) {
       const ws = words(t);
       for (const i of [1, 2, 3]) { const tw = words(p.set['t' + i] ?? D['t' + i]); if (!tw.size) continue; const ov = [...tw].filter(w => ws.has(w)).length; if (ov >= 2 || (ov >= 1 && tw.size <= 2)) { p.set['c' + i] = true; plan = true; } }
     }
+    const feel = feelingIn(t); if (feel) { p.gita = feel; if (!hit && !plan) continue; }
     if (plan && !hit) continue;
     if (/\b(?:blocked|stuck|couldn'?t|could not|can'?t|failed|fails|failing|broke|broken|down|waiting (?:on|for)|no (?:time|access)|problem|issue|contaminated|leak(?:ed|ing)?)\b/.test(t)) blocked.push(raw);
     else if (/^(?:i\s+)?(?:did|finished|completed|wrote|ran|made|sent|submitted|set up|started|analy[sz]ed|took|measured|ordered|read|met|cleaned|purified|isolated|characteri[sz]ed|prepared|synthesi[sz]ed|ran|recorded|collected|drafted|fixed|updated|presented|talked|emailed)\b/.test(t)) done.push(raw);
@@ -632,22 +689,24 @@ function applyPatch(p) {
   for (const m of p.move) { if (m.date === s) continue; const txt = DB.days[s]['t' + m.slot]; if (!txt) continue; placeTask(m.date, txt); putDay(s, { ...DB.days[s], ['t' + m.slot]: '', ['c' + m.slot]: false }); moved++; }
   for (const a of p.add) { placeTask(a.date, a.text); added++; }
   const logged = p.gx.length ? logSets(s, p.gx) : 0;
+  if (p.gita && FEEL[p.gita]) { const old = obj(DB.days[s].gita); putDay(s, { ...DB.days[s], gita: { f: p.gita, v: pickVerse(p.gita, old.f === p.gita ? old.v : '') } }); }
   changed();
   const ch = [...new Set([...Object.keys(p.set), ...Object.keys(p.append)])].map(k => NICE[k] || k);
-  const bits = []; if (ch.length) bits.push('Updated ' + ch.join(', ')); if (moved) bits.push('moved ' + moved + ' task' + (moved > 1 ? 's' : '')); if (added) bits.push('added ' + added + ' task' + (added > 1 ? 's' : '')); if (logged) bits.push('logged ' + logged + ' set' + (logged > 1 ? 's' : '') + ' in Gym');
-  fillDay(); renderCoach(); renderRing();
+  const bits = []; if (ch.length) bits.push('Updated ' + ch.join(', ')); if (moved) bits.push('moved ' + moved + ' task' + (moved > 1 ? 's' : '')); if (added) bits.push('added ' + added + ' task' + (added > 1 ? 's' : '')); if (logged) bits.push('logged ' + logged + ' set' + (logged > 1 ? 's' : '') + ' in Gym'); if (p.gita && FEEL[p.gita]) bits.push('a Gita verse for \u201c' + FEEL[p.gita][1].toLowerCase() + '\u201d is below');
+  fillDay(); renderCoach(); renderRing(); renderGita();
   $('undo').hidden = false; clearTimeout(undoT); undoT = setTimeout(() => { $('undo').hidden = true; }, 15000);
-  return (bits.join(' · ') || 'Nothing changed') + '.';
+  const msg = bits.join(' · ') || 'Nothing changed';
+  return msg[0].toUpperCase() + msg.slice(1) + '.';
 }
 $('undo').onclick = () => {
   if (!undoSnap) return;
   for (const [k, v] of undoSnap) putDay(k, v ? JSON.parse(v) : {});
-  changed(); undoSnap = null; $('undo').hidden = true; sayMsg('Undone.'); fillDay(); renderCoach(); renderRing();
+  changed(); undoSnap = null; $('undo').hidden = true; sayMsg('Undone.'); fillDay(); renderCoach(); renderRing(); renderGita();
 };
 function handleSay(text) {
   text = String(text || '').trim(); if (!text || !P) return;
   const p = localParse(text);
-  if (!Object.keys(p.set).length && !Object.keys(p.append).length && !p.move.length && !p.add.length && !p.gx.length) { sayMsg('I couldn\u2019t find anything to update in that. Try "gym done, weight 71.2, lost 30 min".'); return; }
+  if (!Object.keys(p.set).length && !Object.keys(p.append).length && !p.move.length && !p.add.length && !p.gx.length && !p.gita) { sayMsg('I couldn\u2019t find anything to update in that. Try "gym done, weight 71.2, lost 30 min".'); return; }
   $('sayIn').value = '';
   sayMsg(applyPatch(p));
 }
@@ -667,7 +726,7 @@ else $('mic').onclick = () => {
 };
 function sayHint() {
   const nb = (P.nbPrefix || 'NB-') + '21';
-  $('sayHint').textContent = (SR ? 'Tap Just say it, or type. ' : 'Type, or use your keyboard\u2019s mic. ') + `Try: "deep work done, bench 60 kg x 8, 62.5 x 6, weight 71.2, lost 30 min on my phone, ${nb} gave 82 % yield, move task 3 to tomorrow".`;
+  $('sayHint').textContent = (SR ? 'Tap Just say it, or type. ' : 'Type, or use your keyboard\u2019s mic. ') + `Try: "deep work done, bench 60 kg x 8, 62.5 x 6, weight 71.2, lost 30 min on my phone, ${nb} gave 82 % yield, move task 3 to tomorrow". Say "feeling anxious" for a Gita verse.`;
 }
 
 /* ================= setup ================= */

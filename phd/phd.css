@@ -130,9 +130,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--hot)}
 .week button:disabled{opacity:.35}
 
 /* today grid */
-.p-tgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-areas:"s c" "s f";grid-template-rows:auto 1fr;gap:18px;align-items:start}
-.p-gs{grid-area:s}.p-gc{grid-area:c}.p-gf{grid-area:f}
-@media(max-width:1000px){.p-tgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"c" "s" "f";grid-template-rows:auto}}
+.p-tgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-areas:"s c" "s g" "s f";grid-template-rows:auto auto 1fr;gap:18px;align-items:start}
+.p-gs{grid-area:s}.p-gc{grid-area:c}.p-gf{grid-area:f}.p-gg{grid-area:g}
+@media(max-width:1000px){.p-tgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"c" "s" "g" "f";grid-template-rows:auto}}
 fieldset{border:0;margin:0;padding:0;min-width:0}
 .p-gf{display:flex;flex-direction:column;gap:18px}
 #fsWeek .card,#fsTrack .card{margin:0}
@@ -260,3 +260,32 @@ td.name{font-weight:600;white-space:nowrap}
 /* file buttons are labels: give them a real tap size */
 label.btn{min-height:48px;padding:0 22px;cursor:pointer}
 label.btn.file{display:inline-flex;align-items:center;justify-content:center}
+
+/* Gita: a verse for how you feel */
+.p-gita{margin:0}
+.p-gch{min-height:44px;padding:0 6px;border-radius:0;font-size:11px;font-weight:600;color:var(--hotd);text-transform:uppercase;letter-spacing:.16em}
+.p-feels{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.p-feel{min-height:42px;padding:0 14px;border-radius:3px;background:var(--soft);color:var(--ink);font-size:14px;font-weight:500;white-space:nowrap}
+.p-feel:hover{box-shadow:inset 0 0 0 1.5px var(--hot)}
+.p-feel.any{background:var(--hot);color:var(--hotink);font-weight:600}
+.p-feel.on{background:var(--ink);color:var(--bg)}
+.p-verse{margin:16px 0 0}
+.p-verse .p-eyebrow{margin-bottom:8px}
+.p-verse blockquote{margin:0;font:500 21px/1.45 var(--hf);color:var(--ink)}
+.p-verse figcaption{margin-top:12px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.p-vtoday{margin:14px 0 0;padding:12px 14px;background:var(--soft);border-left:3px solid var(--amber);border-radius:3px;font-size:15px}
+.p-grow{margin-top:14px}.p-grow .btn{min-height:44px}
+.p-grow .btn.on{color:var(--hotd);box-shadow:inset 0 0 0 1.5px var(--hot)}
+.p-gkept{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}
+.p-gkept summary{cursor:pointer;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);min-height:36px;display:flex;align-items:center}
+.p-gkept ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.p-gkept li{display:flex;gap:6px}
+.p-kv{flex:1;text-align:left;padding:8px 12px;border-radius:3px;background:var(--soft);font-size:14px;line-height:1.4;color:var(--ink)}
+.p-kv b{color:var(--hotd);margin-right:6px}
+.p-kx{width:44px;flex:0 0 44px;border-radius:3px;background:var(--soft);font-size:20px;color:var(--mute)}
+@media(max-width:1000px){
+ .p-feels{display:grid;grid-auto-flow:column;grid-template-rows:repeat(3,auto);grid-auto-columns:max-content;overflow-x:auto;margin:14px -22px 0;padding:0 22px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding:0 22px}
+ .p-feels::-webkit-scrollbar{display:none}
+ .p-feel{flex:0 0 auto}
+}
+@media(max-width:560px){.p-verse blockquote{font-size:19px}}
